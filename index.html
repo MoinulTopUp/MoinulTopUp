@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOINUL TOP-UP</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#090d19;color:#f4f6fb;font-family:Arial,sans-serif}
+    header{text-align:center;padding:34px 16px;background:#151f35;border-bottom:5px solid #ffbd08}
+    header h1{margin:0;color:#ffbd08;font-size:30px}
+    header p{margin:12px 0 0;color:#cbd3df;font-size:17px}
+    main{max-width:650px;margin:28px auto;padding:0 16px}
+    .card{background:#19253d;border-radius:20px;padding:24px;margin-bottom:22px}
+    h2{color:#ffbd08;margin:0 0 20px;font-size:25px}
+    label{display:block;margin-bottom:10px;font-size:17px}
+    input{width:100%;padding:17px;border-radius:12px;border:2px solid #53617b;background:#0d1525;color:white;font-size:18px}
+    .packs{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .pack{background:#293a59;border:2px solid #586987;border-radius:14px;color:white;padding:17px 8px;font-size:19px;cursor:pointer}
+    .pack strong{display:block;color:#ffdb69;margin-top:8px}
+    .pack.selected{border:3px solid #ffbd08;background:#51421b}
+    #total{color:#ffcf36;font-size:25px;font-weight:bold;margin:22px 0}
+    .continue{width:100%;padding:18px;background:#ffbd08;border:0;border-radius:13px;font-size:20px;font-weight:bold;cursor:pointer}
+    #result{margin-top:18px;color:#ffdf83;line-height:1.6;overflow-wrap:anywhere}
+    footer{text-align:center;color:#aeb8c9;padding:24px 12px}
+    .notice{font-size:13px;color:#c1cad8;line-height:1.5;margin-top:14px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>💎 MOINUL TOP-UP</h1>
+  <p>FREE FIRE DIAMOND STORE — DEMO</p>
+</header>
+<main>
+  <section class="card">
+    <h2>👤 Player Details</h2>
+    <label for="uid">Enter Free Fire Player UID</label>
+    <input id="uid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID">
+  </section>
+  <section class="card">
+    <h2>💎 Select Diamond Package</h2>
+    <div class="packs">
+      <button class="pack" data-diamonds="100" data-price="50">💎 100<strong>₹50</strong></button>
+      <button class="pack" data-diamonds="200" data-price="90">💎 200<strong>₹90</strong></button>
+      <button class="pack" data-diamonds="500" data-price="150">💎 500<strong>₹150</strong></button>
+      <button class="pack" data-diamonds="1000" data-price="300">💎 1000<strong>₹300</strong></button>
+    </div>
+    <div id="total">Total: ₹0</div>
+    <button class="continue" id="continue">CONTINUE</button>
+    <div id="result" role="status"></div>
+    <p class="notice">Demo only: this page does not accept payments or deliver diamonds. Do not enter passwords, OTPs, or payment details. Before offering real top-ups, get permission from a parent/guardian and use an authorized supplier and a secure payment provider.</p>
+  </section>
+</main>
+<footer>© 2026 MOINUL TOP-UP · Independent demo, not affiliated with Garena.</footer>
+<script>
+  let selected = null;
+  const packButtons = document.querySelectorAll('.pack');
+  const total = document.getElementById('total');
+  const result = document.getElementById('result');
+
+  packButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      packButtons.forEach(item => item.classList.remove('selected'));
+      button.classList.add('selected');
+      selected = {
+        diamonds: button.dataset.diamonds,
+        price: button.dataset.price
+      };
+      total.textContent = 'Total: ₹' + selected.price;
+      result.textContent = '';
+    });
+  });
+
+  document.getElementById('continue').addEventListener('click', () => {
+    const uid = document.getElementById('uid').value.trim();
+    if (!/^[0-9]{5,15}$/.test(uid)) {
+      result.textContent = 'Please enter a valid numeric Player UID (5–15 digits).';
+      return;
+    }
+    if (!selected) {
+      result.textContent = 'Please select a diamond package.';
+      return;
+    }
+    result.textContent =
+      'DEMO ORDER CREATED' +
+      ' | UID: ' + uid +
+      ' | Diamonds: ' + selected.diamonds +
+      ' | Amount: ₹' + selected.price +
+      '. No payment was taken and no diamonds were delivered.';
+  });
+</script>
+</body>
+</html>
